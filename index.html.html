@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О русском языке</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            color: #2d3748;
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            color: #667eea;
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .text-content {
+            background: #f7fafc;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .c1-word {
+            text-decoration: underline wavy #e53e3e;
+            color: #e53e3e;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .c1-word:hover {
+            background-color: #fed7d7;
+            transform: scale(1.05);
+        }
+        
+        .tooltip {
+            display: none;
+            position: absolute;
+            background: #2d3748;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 0.9em;
+            z-index: 1000;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            min-width: 200px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            font-weight: normal;
+            text-decoration: none;
+        }
+        
+        .tooltip::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: #2d3748 transparent transparent transparent;
+        }
+        
+        .c1-word.active .tooltip {
+            display: block;
+        }
+        
+        .author {
+            text-align: right;
+            font-style: italic;
+            color: #718096;
+            margin-top: 20px;
+        }
+        
+        .exercises {
+            background: #edf2f7;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        
+        .exercises h2 {
+            color: #764ba2;
+            margin-top: 0;
+        }
+        
+        .exercise {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border: 2px solid #667eea;
+        }
+        
+        .exercise h3 {
+            color: #667eea;
+            margin-top: 0;
+        }
+        
+        .options {
+            margin: 15px 0;
+        }
+        
+        .option {
+            display: block;
+            margin: 10px 0;
+            padding: 10px;
+            background: #f7fafc;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .option:hover {
+            background: #e2e8f0;
+            transform: translateX(5px);
+        }
+        
+        .option input {
+            margin-right: 10px;
+        }
+        
+        .answer {
+            background: #c6f6d5;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid #48bb78;
+            display: none;
+        }
+        
+        .answer.show {
+            display: block;
+        }
+        
+        .show-answer {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .show-answer:hover {
+            background: #764ba2;
+            transform: scale(1.05);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+        }
+        
+        th, td {
+            border: 2px solid #667eea;
+            padding: 12px;
+            text-align: center;
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+        }
+        
+        .legend {
+            background: #fef5e7;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 2px dashed #f39c12;
+        }
+        
+        .legend strong {
+            color: #e53e3e;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>О русском языке</h1>
+        
+        <div class="legend">
+            <strong>📚 Слова уровня С1</strong> подчеркнуты волнистой красной линией. Нажмите на них, чтобы увидеть объяснение значения.
+        </div>
+        
+        <div class="text-content">
+            <p>Я уверен, что для полного овладения русским языком, для того чтобы не потерять этот язык, нужно не только постоянное общение с русскими людьми, но общение с <span class="c1-word">лесами<span class="tooltip">Леса - большие территории, покрытые деревьями; в контексте - природные ландшафты</span></span>, <span class="c1-word">водами<span class="tooltip">Воды - реки, озера, моря; природные водоемы</span></span>, старыми именами и каждым цветком, что живет головой из-под куста <span class="c1-word">лещины<span class="tooltip">Лещина - кустарник с лесными орехами (фундуком)</span></span>.</p>
+            
+            <p>Должно быть, у каждого человека случается свое счастливое время открытий. Случилось и у меня одно такое лето открытий в <span class="c1-word">лесистой<span class="tooltip">Лесистая - покрытая лесами, густо поросшая деревьями</span></span> и луговой стороне Средней России - лето, <span class="c1-word">обильное<span class="tooltip">Обильное - богатое, щедрое, обильно насыщенное чем-либо</span></span> грозами и радугами. Прошло оно в <span class="c1-word">гуле<span class="tooltip">Гул - непрерывный низкий шум, гудение</span></span> сосновых лесов, в <span class="c1-word">журавлиных<span class="tooltip">Журавлиные - относящиеся к журавлям (птицам)</span></span> криках, в белых <span class="c1-word">громадах<span class="tooltip">Громады - огромные массы, большие скопления предметов</span></span> <span class="c1-word">кучевых<span class="tooltip">Кучевые облака - облака в виде больших белых клубов, куч</span></span> облаков, игре ночного неба и блесках <span class="c1-word">ревущей<span class="tooltip">Ревущая - издающая громкий шум (о воде, ветре)</span></span> среди вечерних лугов, когда закат золотит <span class="c1-word">левичьи<span class="tooltip">Левичьи - относящиеся к лещам (рыбам)</span></span> глаза и первый туман осторожно <span class="c1-word">курится<span class="tooltip">Курится - поднимается клубами, дымится (о тумане)</span></span> над <span class="c1-word">омутами<span class="tooltip">Омуты - глубокие места в реке с сильным течением</span></span>.</p>
+            
+            <p>В это лето я узнал заново - на ощупь, на вкус, на запах - много слов, бывших до той поры хотя и известными, но <span class="c1-word">блеклыми<span class="tooltip">Блеклые - тусклые, невыразительные, потерявшие яркость</span></span> и <span class="c1-word">неережитыми<span class="tooltip">Неережитыми - не тронутыми, не затронутыми опытом (возможно опечатка в оригинале)</span></span>. Раньше они вызывали только один обычный <span class="c1-word">скудный<span class="tooltip">Скудный - бедный, недостаточный, ограниченный</span></span> образ. А вот теперь оказалось, что в каком слове заложена бездна живых образов. Какие же это слова? Их так много, что неизвестно даже, с каких слов начинать. Легче всего, пожалуй, солевых.</p>
+            
+            <p>Я, конечно, знал, что есть дожди <span class="c1-word">моросищие<span class="tooltip">Моросищий - мелкий, моросящий дождь</span></span>, <span class="c1-word">слепые<span class="tooltip">Слепой дождь - дождь при солнце</span></span>, <span class="c1-word">обложные<span class="tooltip">Обложной дождь - длительный, затяжной дождь</span></span>, <span class="c1-word">грибные<span class="tooltip">Грибной дождь - теплый дождь, после которого растут грибы</span></span>, дождливые, <span class="c1-word">полосами-полосовые<span class="tooltip">Полосами-полосовые - дождь идет полосами, участками</span></span>, <span class="c1-word">косые<span class="tooltip">Косые дожди - дожди, идущие под углом из-за ветра</span></span>, сильные <span class="c1-word">окатные<span class="tooltip">Окатные дожди - сильные ливни, обдающие водой</span></span> дожди и, наконец, ливни. Но одно дело - знать <span class="c1-word">умозрительно<span class="tooltip">Умозрительно - теоретически, абстрактно, без практического опыта</span></span>, а другое дело - испытывать эти дожди на себе и понять, что в каждом из них заключена своя поэзия, свои признаки, отличные от признаков других. Тогда все эти слова, определяющие дожди, оживают, крепнут, наполняются <span class="c1-word">выразительной<span class="tooltip">Выразительной - яркой, образной, передающей сильные эмоции</span></span> силой. Тогда за каждым таким словом видишь и чувствуешь то, о чем говоришь, а не произносишь его <span class="c1-word">машинально<span class="tooltip">Машинально - автоматически, не задумываясь, механически</span></span>, по одной привычке.</p>
+            
+            <p>Между прочим, существует своего рода закон воздействия писательского слова на читателя. Если писатель, работая, не видит за словами того, о чем он пишет, то и читатель ничего не увидит за ними. Но если писатель хорошо видит то, о чем пишет, то самые простые и порою даже <span class="c1-word">стертые<span class="tooltip">Стертые - избитые, потерявшие новизну, привычные слова</span></span> слова приобретают новизну, действуют на читателя с <span class="c1-word">разительной<span class="tooltip">Разительной - поразительной, сильной, впечатляющей</span></span> силой и вызывают у него те мысли, чувства и состояния, какие писатель хотел ему передать. В этом, очевидно, и заключается тайна так называемого <span class="c1-word">подтекста<span class="tooltip">Подтекст - скрытый смысл,隐含在文字背后的深层含义</span></span>. (332 слова)</p>
+            
+            <p class="author">(по К. Г. Паустовскому)</p>
+        </div>
+        
+        <div class="exercises">
+            <h2>Упражнения</h2>
+            
+            <div class="exercise">
+                <h3>Задание 1. Выберите правильный вариант ответа</h3>
+                
+                <div class="question">
+                    <p><strong>1. Чтобы хорошо знать русский язык, необходимо общаться...</strong></p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q1" value="A"> (А) с носителями языка</label>
+                        <label class="option"><input type="radio" name="q1" value="Б"> (Б) с лесами, водами</label>
+                        <label class="option"><input type="radio" name="q1" value="В"> (В) с деревьями и цветами</label>
+                        <label class="option"><input type="radio" name="q1" value="Г"> (Г) со всеми явлениями природы</label>
+                    </div>
+                    <button class="show-answer" onclick="showAnswer('a1')">Показать ответ</button>
+                    <div id="a1" class="answer">
+                        <strong>Правильный ответ: (Г) со всеми явлениями природы</strong><br>
+                        Автор подчеркивает, что для полного овладения языком нужно общение не только с людьми, но и с природой.
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <p><strong>2. Закон воздействия писательского слова на читателя выражается в том, что...</strong></p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q2" value="A"> (А) писатель должен говорить громко</label>
+                        <label class="option"><input type="radio" name="q2" value="Б"> (Б) подтекст важнее самого текста</label>
+                        <label class="option"><input type="radio" name="q2" value="В"> (В) писатель должен видеть за словами то, о чем пишет</label>
+                        <label class="option"><input type="radio" name="q2" value="Г"> (Г) писатель является авторитетом для читателя</label>
+                    </div>
+                    <button class="show-answer" onclick="showAnswer('a2')">Показать ответ</button>
+                    <div id="a2" class="answer">
+                        <strong>Правильный ответ: (В) писатель должен видеть за словами то, о чем пишет</strong><br>
+                        Это основной закон, описанный в тексте: если писатель не видит того, о чем пишет, читатель тоже не увидит.
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <p><strong>3. Содержание текста наиболее кратко передает утверждение:...</strong></p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q3" value="A"> (А) В каждом слове заключена своя поэзия</label>
+                        <label class="option"><input type="radio" name="q3" value="Б"> (Б) Каждый человек по-своему понимает язык</label>
+                        <label class="option"><input type="radio" name="q3" value="В"> (В) В то лето автор узнал заново немало русских слов</label>
+                        <label class="option"><input type="radio" name="q3" value="Г"> (Г) В русском языке много прилагательных, относящихся к слову дождь</label>
+                    </div>
+                    <button class="show-answer" onclick="showAnswer('a3')">Показать ответ</button>
+                    <div id="a3" class="answer">
+                        <strong>Правильный ответ: (А) В каждом слове заключена своя поэзия</strong><br>
+                        Это главная мысль текста - слова оживают, когда мы чувствуем их через опыт и природу.
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <p><strong>4. Выражение "туман курится над омутами" означает:...</strong></p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q4" value="A"> (А) над омутом нависли кучевые облака</label>
+                        <label class="option"><input type="radio" name="q4" value="Б"> (Б) над водой стелется белый туман</label>
+                        <label class="option"><input type="radio" name="q4" value="В"> (В) ветер принес дым от костра</label>
+                        <label class="option"><input type="radio" name="q4" value="Г"> (Г) люди, сидящие на берегу, курят</label>
+                    </div>
+                    <button class="show-answer" onclick="showAnswer('a4')">Показать ответ</button>
+                    <div id="a4" class="answer">
+                        <strong>Правильный ответ: (Б) над водой стелется белый туман</strong><br>
+                        "Курится" здесь означает подниматься клубами, как дым, а "омуты" - глубокие места в реке.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="exercise">
+                <h3>Задание 2. Объясните значение слов, употребляемых со словом "дождь"</h3>
+                <p>Используя материалы толкового словаря, объясните значение слов:</p>
+                <button class="show-answer" onclick="showAnswer('a5')">Показать ответы</button>
+                <div id="a5" class="answer">
+                    <ol>
+                        <li><strong>Моросищий</strong> - мелкий, моросящий, идущий мелкими каплями дождь</li>
+                        <li><strong>Слепой</strong> - дождь, идущий при ярком солнце (солнечный дождь)</li>
+                        <li><strong>Обложной</strong> - длительный, затяжной, идущий продолжительное время дождь</li>
+                        <li><strong>Грибной</strong> - теплый, благоприятный для роста грибов дождь</li>
+                        <li><strong>Косой</strong> - дождь, идущий под углом из-за сильного ветра</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="exercise">
+                <h3>Задание 3. Советы другу</h3>
+                <p>Ваш друг совсем недавно приехал учиться в Россию. Посоветуйте ему, как надо заниматься, чтобы хорошо знать русский язык.</p>
+                <button class="show-answer" onclick="showAnswer('a6')">Показать пример ответа</button>
+                <div id="a6" class="answer">
+                    <p><strong>Пример ответа:</strong></p>
+                    <p>Дорогой друг! Чтобы хорошо овладеть русским языком, я советую тебе:</p>
+                    <ul>
+                        <li>Постоянно общаться с носителями языка - русскими людьми</li>
+                        <li>Читать русскую литературу, особенно классику</li>
+                        <li>Смотреть русские фильмы и слушать русскую музыку</li>
+                        <li>Путешествовать по России, общаться с природой - как советует Паустовский</li>
+                        <li>Вести дневник на русском языке</li>
+                        <li>Учить не только слова, но и их оттенки, контекст использования</li>
+                        <li>Не бояться делать ошибки и постоянно практиковаться</li>
+                    </ul>
+                    <p>Главное - любить язык и чувствовать его красоту!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Закрытие подсказок при клике вне слова
+        document.addEventListener('click', function(e) {
+            if (!e.target.classList.contains('c1-word')) {
+                document.querySelectorAll('.c1-word').forEach(word => {
+                    word.classList.remove('active');
+                });
+            }
+        });
+        
+        // Показ/скрытие подсказок при клике на слово
+        document.querySelectorAll('.c1-word').forEach(word => {
+            word.addEventListener('click', function(e) {
+                e.stopPropagation();
+                // Закрыть все другие подсказки
+                document.querySelectorAll('.c1-word').forEach(w => {
+                    if (w !== this) w.classList.remove('active');
+                });
+                // Переключить текущую подсказку
+                this.classList.toggle('active');
+            });
+        });
+        
+        // Функция показа ответов
+        function showAnswer(id) {
+            const answer = document.getElementById(id);
+            answer.classList.toggle('show');
+        }
+    </script>
+</body>
+</html>
